@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "puree"
+version = "1.0.0"
+description = "Tumor purity estimation from bulk gene expression data"
+requires-python = ">=3.8"
+dependencies = [
+    "scikit-learn>=1.1",
+    "numpy>=1.23",
+    "pandas>=1.4",
+    "joblib>=1.1",
+]
+
+[project.scripts]
+puree = "puree._cli:main"
+
+[tool.hatchling.build.targets.wheel]
+packages = ["src/puree"]
